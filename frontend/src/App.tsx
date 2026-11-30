@@ -49,32 +49,32 @@ export function App() {
   const isHealthy = health?.status === 'healthy' && health.model_loaded
 
   return (
-    <div className="min-h-screen bg-[#0d0e11] text-zinc-100">
-      <header className="sticky top-0 z-20 border-b border-white/8 bg-[#0d0e11]/95 backdrop-blur-sm">
+    <div className="min-h-screen bg-slate-50 text-slate-900">
+      <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-6 py-3.5">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-[#16181d] text-zinc-100">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-slate-900 text-white shadow-xs">
               <Radio className="h-4 w-4" strokeWidth={1.5} />
             </div>
             <div>
-              <h1 className="text-sm font-semibold tracking-tight text-zinc-100">
+              <h1 className="text-sm font-semibold tracking-tight text-slate-900">
                 ChurnGuard
               </h1>
-              <p className="text-xs text-zinc-400">
+              <p className="text-xs text-slate-500">
                 Hệ thống dự đoán &amp; giữ chân khách hàng
               </p>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <nav className="flex rounded-lg border border-white/8 bg-[#131418] p-1">
+            <nav className="flex rounded-lg border border-slate-200 bg-slate-100 p-1">
               <button
                 type="button"
                 onClick={() => setActiveTab('single')}
                 className={`inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
                   activeTab === 'single'
-                    ? 'bg-[#22252c] text-zinc-100 ring-1 ring-white/10'
-                    : 'text-zinc-400 hover:text-zinc-200'
+                    ? 'bg-white text-slate-900 shadow-xs ring-1 ring-slate-200'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 <Layers className="h-4 w-4" strokeWidth={1.5} />
@@ -85,8 +85,8 @@ export function App() {
                 onClick={() => setActiveTab('batch')}
                 className={`inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
                   activeTab === 'batch'
-                    ? 'bg-[#22252c] text-zinc-100 ring-1 ring-white/10'
-                    : 'text-zinc-400 hover:text-zinc-200'
+                    ? 'bg-white text-slate-900 shadow-xs ring-1 ring-slate-200'
+                    : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
                 <BarChart3 className="h-4 w-4" strokeWidth={1.5} />
@@ -97,16 +97,16 @@ export function App() {
             <button
               type="button"
               onClick={() => void checkApiHealth()}
-              className="inline-flex items-center gap-2 rounded-lg border border-white/8 bg-[#131418] px-3 py-1.5 text-xs font-medium text-zinc-300 transition-colors duration-150 hover:border-white/15 hover:text-zinc-100"
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 shadow-xs transition-colors duration-150 hover:border-slate-300 hover:text-slate-900"
             >
               <span
                 className={`h-2 w-2 rounded-full ${
-                  isHealthy ? 'bg-emerald-400' : 'bg-rose-400'
+                  isHealthy ? 'bg-emerald-500' : 'bg-rose-500'
                 }`}
               />
               <span>{isHealthy ? 'Hệ thống sẵn sàng' : 'Mất kết nối máy chủ'}</span>
               <RefreshCw
-                className={`h-3.5 w-3.5 text-zinc-400 ${checkingHealth ? 'animate-spin' : ''}`}
+                className={`h-3.5 w-3.5 text-slate-400 ${checkingHealth ? 'animate-spin' : ''}`}
                 strokeWidth={1.5}
               />
             </button>

@@ -54,7 +54,7 @@ function formatFactorValue(feature: string, value: string): string {
 export function XaiFactorsChart({ factors }: XaiFactorsChartProps) {
   if (!factors || factors.length === 0) {
     return (
-      <div className="rounded-2xl border border-white/8 bg-[#131418] p-5 text-sm text-zinc-400">
+      <div className="rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-500 shadow-xs">
         Chưa có dữ liệu phân tích nguyên nhân
       </div>
     )
@@ -64,15 +64,15 @@ export function XaiFactorsChart({ factors }: XaiFactorsChartProps) {
   const totalImpact = factors.reduce((sum, f) => sum + Math.abs(f.impact), 0) || 1
 
   return (
-    <div className="rounded-2xl border border-white/8 bg-[#131418] p-5">
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
       <div className="mb-4 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <BarChart2 className="h-4 w-4 text-zinc-400" strokeWidth={1.5} />
-          <h3 className="text-sm font-semibold text-zinc-100">
+          <BarChart2 className="h-4 w-4 text-slate-500" strokeWidth={1.5} />
+          <h3 className="text-sm font-semibold text-slate-900">
             Yếu tố ảnh hưởng chính
           </h3>
         </div>
-        <span className="text-xs text-zinc-400 tabular-nums">
+        <span className="text-xs text-slate-500 tabular-nums">
           {factors.length} yếu tố nổi bật
         </span>
       </div>
@@ -90,27 +90,27 @@ export function XaiFactorsChart({ factors }: XaiFactorsChartProps) {
               <div className="flex items-center justify-between gap-2 text-xs">
                 <div className="flex min-w-0 items-center gap-2">
                   {isIncrease ? (
-                    <ArrowUpRight className="h-4 w-4 shrink-0 text-rose-400" strokeWidth={1.5} />
+                    <ArrowUpRight className="h-4 w-4 shrink-0 text-rose-600" strokeWidth={1.5} />
                   ) : (
-                    <ArrowDownRight className="h-4 w-4 shrink-0 text-emerald-400" strokeWidth={1.5} />
+                    <ArrowDownRight className="h-4 w-4 shrink-0 text-emerald-600" strokeWidth={1.5} />
                   )}
-                  <span className="truncate font-medium text-zinc-200">{label}</span>
-                  <span className="shrink-0 rounded bg-[#1d2027] px-1.5 py-0.5 text-[11px] text-zinc-300">
+                  <span className="truncate font-medium text-slate-800">{label}</span>
+                  <span className="shrink-0 rounded bg-slate-100 px-1.5 py-0.5 text-[11px] text-slate-600">
                     {displayValue}
                   </span>
                 </div>
                 <span
                   className={`shrink-0 font-mono text-xs font-medium tabular-nums ${
-                    isIncrease ? 'text-rose-400' : 'text-emerald-400'
+                    isIncrease ? 'text-rose-600' : 'text-emerald-600'
                   }`}
                 >
                   {isIncrease ? 'Tăng' : 'Giảm'} · {sharePct}%
                 </span>
               </div>
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1e2027]">
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
                 <div
                   className={`h-full rounded-full transition-[width] duration-300 ease-out ${
-                    isIncrease ? 'bg-rose-400/85' : 'bg-emerald-400/85'
+                    isIncrease ? 'bg-rose-500' : 'bg-emerald-500'
                   }`}
                   style={{ width: `${widthPct}%` }}
                 />
@@ -120,12 +120,12 @@ export function XaiFactorsChart({ factors }: XaiFactorsChartProps) {
         })}
       </div>
 
-      <div className="mt-4 flex items-center justify-between border-t border-white/8 pt-3 text-xs text-zinc-400">
+      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500">
         <span className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-rose-400" /> Đẩy tăng nguy cơ rời bỏ
+          <span className="h-2 w-2 rounded-full bg-rose-500" /> Đẩy tăng nguy cơ rời bỏ
         </span>
         <span className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-emerald-400" /> Giúp giữ chân khách hàng
+          <span className="h-2 w-2 rounded-full bg-emerald-500" /> Giúp giữ chân khách hàng
         </span>
       </div>
     </div>

@@ -209,48 +209,9 @@ Hệ thống được thiết kế theo mô hình Client–Server tách biệt v
 | `POST` | `/api/v1/predict` | Dự đoán xác suất rời bỏ, phân tầng rủi ro, Top yếu tố SHAP & khuyến nghị cho 1 khách hàng |
 | `POST` | `/api/v1/predict/batch` | Dự đoán hàng loạt cho danh sách nhiều khách hàng cùng lúc |
 
-### 5.2.3. Ví dụ Demo gọi API `POST /api/v1/predict` trên Postman
+### 5.2.3. Demo gọi API `POST /api/v1/predict` trên Postman và Giao diện Web
 
-**Request Body (JSON):**
-```json
-{
-  "gender": "Female",
-  "SeniorCitizen": 0,
-  "Partner": "No",
-  "Dependents": "No",
-  "tenure": 2,
-  "PhoneService": "Yes",
-  "MultipleLines": "No",
-  "InternetService": "Fiber optic",
-  "OnlineSecurity": "No",
-  "OnlineBackup": "No",
-  "DeviceProtection": "No",
-  "TechSupport": "No",
-  "StreamingTV": "Yes",
-  "StreamingMovies": "Yes",
-  "Contract": "Month-to-month",
-  "PaperlessBilling": "Yes",
-  "PaymentMethod": "Electronic check",
-  "MonthlyCharges": 95.5,
-  "TotalCharges": 191.0
-}
-```
-
-**Response (`200 OK`, thời gian phản hồi ~92 ms):**
-```json
-{
-  "churn_prediction": "Churn",
-  "churn_probability": 0.9009,
-  "risk_level": "High",
-  "recommendation": "Đề xuất gói hợp đồng 1 năm hoặc 2 năm kèm ưu đãi giảm giá cước 10-15%; Tặng miễn phí 3 tháng gói Hỗ trợ Kỹ thuật 24/7 (Tech Support); Tư vấn tích hợp gói Bảo mật Trực tuyến (Online Security); Khuyến khích chuyển sang phương thức thanh toán tự động (Credit Card / Bank Transfer); Khách hàng mới: Cần nhân viên CSKH liên hệ chủ động lắng nghe trải nghiệm dịch vụ.",
-  "model_version": "Best Churn Pipeline v1.0.0",
-  "top_factors": [
-    { "feature": "Contract", "value": "Month-to-month", "impact": 0.6315, "direction": "increase" },
-    { "feature": "tenure", "value": "2", "impact": 0.5217, "direction": "increase" },
-    { "feature": "MonthlyCharges", "value": "95.5", "impact": 0.3169, "direction": "increase" }
-  ]
-}
-```
+Thử nghiệm gửi hồ sơ khách hàng mới (`tenure = 2` tháng, hợp đồng `Month-to-month`, dùng cáp quang `Fiber optic`, cước `95.5 USD/tháng`, thanh toán `Electronic check`, chưa đăng ký `OnlineSecurity` và `TechSupport`) tới endpoint `POST http://localhost:8000/api/v1/predict` trên Postman:
 
 ![Hình 5.1: Demo gọi API dự đoán khách hàng rời bỏ trên Postman](images/08_postman_api_demo.png)
 *Hình 5.1: Kết quả gọi API `POST http://localhost:8000/api/v1/predict` trên Postman trả về mã `200 OK` (92 ms) với đầy đủ xác suất rời bỏ (`0.9009`), khuyến nghị giữ chân và các yếu tố SHAP (`top_factors`).*

@@ -120,7 +120,7 @@ Như thể hiện ở Hình 3.1, trước khi chuẩn hóa, `TotalCharges` có b
 
 # 4. DANH SÁCH CÁC THỬ NGHIỆM THỰC HIỆN
 
-Nhóm đã tiến hành **4 thử nghiệm có đối chứng** đại diện cho 4 họ thuật toán phổ biến từ mô hình tuyến tính cơ sở đến các mô hình ensemble nâng cao (Bagging & Gradient Boosting), trên cùng một Pipeline tiền xử lý và cùng một tập Test 1,409 mẫu.
+Đề tài tiến hành **4 thử nghiệm có đối chứng** đại diện cho 4 họ thuật toán phổ biến từ mô hình tuyến tính cơ sở đến các mô hình ensemble nâng cao (Bagging & Gradient Boosting), trên cùng một Pipeline tiền xử lý và cùng một tập Test 1,409 mẫu.
 
 ## 4.1. Bảng tổng hợp kết quả thử nghiệm
 
@@ -188,7 +188,7 @@ Phân tích độ quan trọng đặc trưng của XGBoost cho thấy sự nhấ
 # 5. KẾT LUẬN, DEMO API VÀ BẢNG ĐÓNG GÓP THÀNH VIÊN
 
 ## 5.1. Kết luận lựa chọn mô hình
-Dựa trên kết quả thực nghiệm khách quan và mục tiêu nghiệp vụ ưu tiên phát hiện sớm khách hàng có ý định rời bỏ, nhóm chính thức lựa chọn **Thử nghiệm EXP-04 (XGBoost Classifier)**:
+Dựa trên kết quả thực nghiệm khách quan và mục tiêu nghiệp vụ ưu tiên phát hiện sớm khách hàng có ý định rời bỏ, đề tài chính thức lựa chọn **Thử nghiệm EXP-04 (XGBoost Classifier)**:
 - **Hiệu năng dẫn đầu:** Đạt đồng thời **ROC-AUC = 0.8435**, **Recall = 80.21%** và **F1-Score = 0.6376** trên tập Test độc lập.
 - **Tối ưu triển khai thực tế:** Toàn bộ `Pipeline(ColumnTransformer + XGBoost)` được đóng gói thành một tệp duy nhất `models/best_churn_pipeline.joblib` (dung lượng gọn nhẹ ~0.24 MB), đảm bảo không sai lệch bước tiền xử lý khi đưa vào vận hành.
 - **Hỗ trợ giải thích theo thời gian thực:** Tận dụng `pred_contribs=True` (TreeSHAP native của XGBoost) giúp tính toán đóng góp đặc trưng cho từng request API chỉ trong vài mili-giây.
@@ -232,9 +232,7 @@ Thử nghiệm gửi hồ sơ khách hàng mới (`tenure = 2` tháng, hợp đ�
 
 | STT | Họ và tên | MSSV | Nhiệm vụ đảm nhận | Tỷ lệ đóng góp | Ký tên |
 | :---: | :--- | :---: | :--- | :---: | :---: |
-| 1 | Nguyễn Tấn Phát | 3124410265 | EDA, tiền xử lý, huấn luyện & so sánh 4 mô hình, tích hợp SHAP, xây dựng FastAPI Backend, React Frontend, kiểm thử & viết báo cáo | 100% | |
-
-*(Lưu ý: Nếu nhóm có thêm thành viên, bổ sung thêm các dòng tương ứng và điều chỉnh cột tỷ lệ sao cho tổng bằng **100%**).*
+| 1 | Nguyễn Tấn Phát | 3124410265 | Thực hiện toàn bộ đồ án: EDA, tiền xử lý, huấn luyện & so sánh 4 mô hình, tích hợp SHAP, xây dựng FastAPI Backend, React Frontend, kiểm thử & viết báo cáo | 100% | |
 
 ---
 

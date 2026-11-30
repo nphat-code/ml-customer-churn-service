@@ -63,7 +63,8 @@ Quá trình kiểm tra kiểu dữ liệu và giá trị ngoại lai phát hiệ
 
 ## 2.3. Phân tích phân phối biến mục tiêu (`Churn`)
 
-> **[CHÈN HÌNH 2.1: `docs/images/01_churn_distribution.png` — Phân phối biến mục tiêu Churn]**
+![Hình 2.1: Phân phối biến mục tiêu Churn](images/01_churn_distribution.png)
+*Hình 2.1: Phân phối biến mục tiêu Churn trên tập dữ liệu Telco Customer Churn.*
 
 - Trong tổng số **7,043** khách hàng:
   - **5,174 khách hàng ở lại (`No`)**, chiếm **73.5%**.
@@ -72,7 +73,8 @@ Quá trình kiểm tra kiểu dữ liệu và giá trị ngoại lai phát hiệ
 
 ## 2.4. Phân tích mối quan hệ giữa các đặc trưng với `Churn`
 
-> **[CHÈN HÌNH 2.2: `docs/images/02_eda_features_vs_churn.png` — Mối quan hệ giữa tenure, MonthlyCharges, Contract với Churn]**
+![Hình 2.2: Mối quan hệ giữa tenure, MonthlyCharges, Contract với Churn](images/02_eda_features_vs_churn.png)
+*Hình 2.2: Mối quan hệ giữa thời gian gắn bó (`tenure`), cước hàng tháng (`MonthlyCharges`) và loại hợp đồng (`Contract`) với tỷ lệ rời bỏ.*
 
 Từ biểu đồ trực quan hóa các đặc trưng chính so với nhãn `Churn`, rút ra 3 phát hiện cốt lõi:
 1. **Thời gian gắn bó (`tenure`):** Nhóm khách hàng rời bỏ có trung vị thời gian sử dụng chỉ **10 tháng**, thấp hơn gần 4 lần so với nhóm ở lại (**38 tháng**). Rủi ro rời bỏ tập trung dày đặc trong 12 tháng đầu tiên.
@@ -105,7 +107,8 @@ Thay vì biến đổi toàn bộ tập dữ liệu trước khi chia, hệ th�
 - **Nhánh biến số liên tục** (`tenure`, `MonthlyCharges`, `TotalCharges`): Áp dụng **`StandardScaler`** đưa về phân phối chuẩn hóa $z = \frac{x - \mu}{\sigma}$ với trung bình 0 và độ lệch chuẩn 1.
 - **Nhánh biến phân loại** (16 cột): Áp dụng **`OneHotEncoder(handle_unknown="ignore", sparse_output=False)`** chuyển đổi sang các cột nhị phân, đồng thời tự động xử lý an toàn nếu dữ liệu thực tế xuất hiện giá trị mới chưa gặp khi huấn luyện.
 
-> **[CHÈN HÌNH 3.1: `docs/images/03_standard_scaler_comparison.png` — So sánh phân phối các biến số trước và sau StandardScaler]**
+![Hình 3.1: So sánh phân phối các biến số trước và sau StandardScaler](images/03_standard_scaler_comparison.png)
+*Hình 3.1: So sánh phân phối các biến số liên tục trước và sau khi áp dụng StandardScaler.*
 
 Như thể hiện ở Hình 3.1, trước khi chuẩn hóa, `TotalCharges` có biên độ lên tới ~9,000 USD làm lu mờ hoàn toàn `tenure` (0–72) và `MonthlyCharges` (18–118). Sau `StandardScaler`, cả 3 đặc trưng được đưa về cùng thang đo quanh khoảng `[-2, +3]` nhưng vẫn bảo toàn nguyên vẹn hình dạng phân phối ban đầu.
 
@@ -154,11 +157,13 @@ Nhóm đã tiến hành **4 thử nghiệm có đối chứng** đại diện ch
 
 ## 4.3. So sánh trực quan ROC và Feature Importance
 
-> **[CHÈN HÌNH 4.1: `docs/images/04_roc_curves_comparison.png` — Đường cong ROC so sánh 4 mô hình]**
+![Hình 4.1: Đường cong ROC so sánh 4 mô hình](images/04_roc_curves_comparison.png)
+*Hình 4.1: So sánh đường cong ROC-AUC giữa 4 mô hình thử nghiệm trên tập Test.*
 
 Cả 4 mô hình đều có đường cong ROC vươn cao về góc trên bên trái, vượt xa đường đoán ngẫu nhiên (`AUC = 0.50`), trong đó đường cong của **XGBoost** đạt diện tích dưới đường cong cao nhất (`0.8435`).
 
-> **[CHÈN HÌNH 4.2: `docs/images/05_confusion_matrix_feature_importance.png` — Ma trận nhầm lẫn & Top 15 Feature Importances của XGBoost]**
+![Hình 4.2: Ma trận nhầm lẫn & Top 15 Feature Importances của XGBoost](images/05_confusion_matrix_feature_importance.png)
+*Hình 4.2: Ma trận nhầm lẫn và Top 15 đặc trưng quan trọng nhất của mô hình XGBoost.*
 
 Phân tích độ quan trọng đặc trưng của XGBoost cho thấy sự nhất quán cao với kết quả EDA:
 1. `Contract_Month-to-month` (~**52.5%**) — tín hiệu rủi ro áp đảo nhất.
@@ -170,11 +175,13 @@ Phân tích độ quan trọng đặc trưng của XGBoost cho thấy sự nhấ
 ## 4.4. Giải thích mô hình với Explainable AI (SHAP)
 Để khắc phục tính "hộp đen" của mô hình Gradient Boosting, đề tài áp dụng **TreeSHAP** nhằm định lượng mức đóng góp của từng đặc trưng ở cả cấp độ toàn cục và cá nhân:
 
-> **[CHÈN HÌNH 4.3: `docs/images/06_shap_beeswarm.png` — Biểu đồ SHAP Summary (Beeswarm) giải thích toàn cục]**
+![Hình 4.3: Biểu đồ SHAP Summary (Beeswarm) giải thích toàn cục](images/06_shap_beeswarm.png)
+*Hình 4.3: Biểu đồ SHAP Summary (Beeswarm) giải thích tác động toàn cục của các đặc trưng.*
 
 - **Giải thích toàn cục (Beeswarm Plot):** Top đặc trưng có trung bình `|SHAP|` lớn nhất lần lượt là `Contract_Month-to-month` (`0.7642`), `tenure` (`0.4496`), `MonthlyCharges` (`0.2679`), `OnlineSecurity_No` (`0.2550`), `InternetService_Fiber optic` (`0.1792`), `PaymentMethod_Electronic check` (`0.1759`) và `TechSupport_No` (`0.1752`). Khách hàng dùng hợp đồng tháng, thời gian gắn bó thấp, cước cao và thiếu dịch vụ bảo mật/hỗ trợ kỹ thuật bị đẩy mạnh về phía xác suất Churn dương.
 
-> **[CHÈN HÌNH 4.4: `docs/images/07_shap_waterfall.png` — Biểu đồ SHAP Waterfall giải thích cục bộ cho khách hàng Index 1090]**
+![Hình 4.4: Biểu đồ SHAP Waterfall giải thích cục bộ cho khách hàng Index 1090](images/07_shap_waterfall.png)
+*Hình 4.4: Biểu đồ SHAP Waterfall giải thích cục bộ cho khách hàng có rủi ro rời bỏ cao nhất (Index 1090).*
 
 - **Giải thích cục bộ (Waterfall Plot — Khách hàng Index 1090):** Với khách hàng có xác suất rời bỏ cao nhất trên tập Test (**97.00%**, nhãn thực tế là `Churn`), biểu đồ Waterfall bóc tách rõ từng lực đẩy từ giá trị cơ sở ($E[f(x)] = -0.0027$ log-odds): mới sử dụng `tenure = 1` tháng (`+0.9212`), hợp đồng `Month-to-month` (`+0.6986`), cước cao `95.10 USD` (`+0.3614`), thiếu `OnlineSecurity` (`+0.2044`) và thiếu `TechSupport` (`+0.1913`). Cơ chế này được tích hợp trực tiếp vào Backend API để hiển thị lý do rủi ro theo thời gian thực.
 
@@ -204,54 +211,55 @@ Hệ thống được thiết kế theo mô hình Client–Server tách biệt v
 | `POST` | `/api/v1/predict` | Dự đoán xác suất rời bỏ, phân tầng rủi ro, Top yếu tố SHAP & khuyến nghị cho 1 khách hàng |
 | `POST` | `/api/v1/predict/batch` | Dự đoán hàng loạt cho danh sách nhiều khách hàng cùng lúc |
 
-### 5.2.3. Ví dụ Demo gọi API `POST /api/v1/predict`
+### 5.2.3. Ví dụ Demo gọi API `POST /api/v1/predict` trên Postman
 
 **Request Body (JSON):**
 ```json
 {
   "gender": "Female",
   "SeniorCitizen": 0,
-  "Partner": "Yes",
+  "Partner": "No",
   "Dependents": "No",
-  "tenure": 12,
+  "tenure": 2,
   "PhoneService": "Yes",
   "MultipleLines": "No",
   "InternetService": "Fiber optic",
   "OnlineSecurity": "No",
-  "OnlineBackup": "Yes",
+  "OnlineBackup": "No",
   "DeviceProtection": "No",
   "TechSupport": "No",
   "StreamingTV": "Yes",
-  "StreamingMovies": "No",
+  "StreamingMovies": "Yes",
   "Contract": "Month-to-month",
   "PaperlessBilling": "Yes",
   "PaymentMethod": "Electronic check",
-  "MonthlyCharges": 85.5,
-  "TotalCharges": 1026.0
+  "MonthlyCharges": 95.5,
+  "TotalCharges": 191.0
 }
 ```
 
-**Response (200 OK):**
+**Response (`200 OK`, thời gian phản hồi ~92 ms):**
 ```json
 {
   "churn_prediction": "Churn",
-  "churn_probability": 0.7842,
+  "churn_probability": 0.9009,
   "risk_level": "High",
-  "recommendation": "Khách hàng có nguy cơ rời bỏ cao. Ưu tiên liên hệ đề xuất chuyển sang hợp đồng 1 năm kèm ưu đãi gói Bảo mật trực tuyến / Hỗ trợ kỹ thuật.",
-  "model_version": "XGBoost",
+  "recommendation": "Đề xuất gói hợp đồng 1 năm hoặc 2 năm kèm ưu đãi giảm giá cước 10-15%; Tặng miễn phí 3 tháng gói Hỗ trợ Kỹ thuật 24/7 (Tech Support); Tư vấn tích hợp gói Bảo mật Trực tuyến (Online Security); Khuyến khích chuyển sang phương thức thanh toán tự động (Credit Card / Bank Transfer); Khách hàng mới: Cần nhân viên CSKH liên hệ chủ động lắng nghe trải nghiệm dịch vụ.",
+  "model_version": "Best Churn Pipeline v1.0.0",
   "top_factors": [
-    { "feature": "Contract: Month-to-month", "value": "Month-to-month", "impact": 0.71, "direction": "increase" },
-    { "feature": "InternetService: Fiber optic", "value": "Fiber optic", "impact": 0.24, "direction": "increase" },
-    { "feature": "OnlineSecurity: No", "value": "No", "impact": 0.19, "direction": "increase" }
+    { "feature": "Contract", "value": "Month-to-month", "impact": 0.6315, "direction": "increase" },
+    { "feature": "tenure", "value": "2", "impact": 0.5217, "direction": "increase" },
+    { "feature": "MonthlyCharges", "value": "95.5", "impact": 0.3169, "direction": "increase" }
   ]
 }
 ```
 
-> **[CHÈN HÌNH 5.1: Ảnh chụp màn hình Postman đang gọi `POST http://localhost:8000/api/v1/predict` trả về `200 OK` kèm JSON kết quả và `top_factors`]**
+![Hình 5.1: Demo gọi API dự đoán khách hàng rời bỏ trên Postman](images/08_postman_api_demo.png)
+*Hình 5.1: Kết quả gọi API `POST http://localhost:8000/api/v1/predict` trên Postman trả về mã `200 OK` (92 ms) với đầy đủ xác suất rời bỏ (`0.9009`), khuyến nghị giữ chân và các yếu tố SHAP (`top_factors`).*
+
+> **[CHÈN HÌNH 5.2 (tùy chọn): Ảnh chụp màn hình giao diện Web Dashboard — Tab Đánh giá khách hàng đơn lẻ hiển thị mức rủi ro & biểu đồ yếu tố tác động]**
 >
-> **[CHÈN HÌNH 5.2: Ảnh chụp màn hình giao diện Web Dashboard — Tab Đánh giá khách hàng đơn lẻ hiển thị mức rủi ro & biểu đồ yếu tố tác động]**
->
-> **[CHÈN HÌNH 5.3: Ảnh chụp màn hình giao diện Web Dashboard — Tab Phân tích danh sách hàng loạt (Batch CSV)]**
+> **[CHÈN HÌNH 5.3 (tùy chọn): Ảnh chụp màn hình giao diện Web Dashboard — Tab Phân tích danh sách hàng loạt (Batch CSV)]**
 
 ## 5.3. Hạn chế và Hướng phát triển
 - **Hạn chế:** Tập dữ liệu hiện tại mang tính tĩnh tại một thời điểm (snapshot), chưa phản ánh chuỗi hành vi theo thời gian (như số lần gọi tổng đài khiếu nại, lưu lượng sử dụng giảm dần theo tuần).

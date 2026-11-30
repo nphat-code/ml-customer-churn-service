@@ -1,8 +1,6 @@
 # BÁO CÁO ĐỒ ÁN MÔN HỌC MACHINE LEARNING
 ## Đề tài: Xây dựng Hệ thống Dự đoán Khách hàng Rời bỏ (Customer Churn Prediction)
 
-> **Hướng dẫn sử dụng:** Nội dung dưới đây được biên soạn theo đúng 5 mục bắt buộc trong yêu cầu báo cáo của giảng viên. Các dòng `[CHÈN HÌNH ...]` đánh dấu đúng vị trí cần chèn ảnh biểu đồ từ thư mục `docs/images/` hoặc ảnh chụp màn hình demo vào file Word.
-
 ---
 
 # 1. PHÁT BIỂU BÀI TOÁN
@@ -257,9 +255,11 @@ Hệ thống được thiết kế theo mô hình Client–Server tách biệt v
 ![Hình 5.1: Demo gọi API dự đoán khách hàng rời bỏ trên Postman](images/08_postman_api_demo.png)
 *Hình 5.1: Kết quả gọi API `POST http://localhost:8000/api/v1/predict` trên Postman trả về mã `200 OK` (92 ms) với đầy đủ xác suất rời bỏ (`0.9009`), khuyến nghị giữ chân và các yếu tố SHAP (`top_factors`).*
 
-> **[CHÈN HÌNH 5.2 (tùy chọn): Ảnh chụp màn hình giao diện Web Dashboard — Tab Đánh giá khách hàng đơn lẻ hiển thị mức rủi ro & biểu đồ yếu tố tác động]**
->
-> **[CHÈN HÌNH 5.3 (tùy chọn): Ảnh chụp màn hình giao diện Web Dashboard — Tab Phân tích danh sách hàng loạt (Batch CSV)]**
+![Hình 5.2: Giao diện Web Dashboard — Phân tích khách hàng đơn lẻ](images/09_web_single_predictor.png)
+*Hình 5.2: Giao diện Web Dashboard (tab Phân tích khách hàng) hiển thị đồng hồ nguy cơ rời bỏ (`90.1%`), kế hoạch giữ chân đề xuất và 6 yếu tố ảnh hưởng chính.*
+
+![Hình 5.3: Giao diện Web Dashboard — Phân tích tập khách hàng hàng loạt (CSV)](images/10_web_batch_dashboard.png)
+*Hình 5.3: Giao diện Web Dashboard (tab Phân tích hàng loạt CSV) hiển thị tổng quan doanh thu rủi ro, biểu đồ phân bố tầng rủi ro và danh sách khách hàng ưu tiên chăm sóc.*
 
 ## 5.3. Hạn chế và Hướng phát triển
 - **Hạn chế:** Tập dữ liệu hiện tại mang tính tĩnh tại một thời điểm (snapshot), chưa phản ánh chuỗi hành vi theo thời gian (như số lần gọi tổng đài khiếu nại, lưu lượng sử dụng giảm dần theo tuần).

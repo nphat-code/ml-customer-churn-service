@@ -247,7 +247,7 @@ Hệ thống được thiết kế theo mô hình Client–Server tách biệt v
 }
 ```
 
-> **[CHÈN HÌNH 5.1: Ảnh chụp màn hình Swagger UI tại `http://localhost:8000/docs` đang gọi thử `POST /api/v1/predict` trả về `200 OK`]**
+> **[CHÈN HÌNH 5.1: Ảnh chụp màn hình Postman đang gọi `POST http://localhost:8000/api/v1/predict` trả về `200 OK` kèm JSON kết quả và `top_factors`]**
 >
 > **[CHÈN HÌNH 5.2: Ảnh chụp màn hình giao diện Web Dashboard — Tab Đánh giá khách hàng đơn lẻ hiển thị mức rủi ro & biểu đồ yếu tố tác động]**
 >
@@ -276,3 +276,4 @@ Hệ thống được thiết kế theo mô hình Client–Server tách biệt v
 3. Lundberg, S. M., & Lee, S. I. (2017). *A Unified Approach to Interpreting Model Predictions (SHAP)*. Advances in Neural Information Processing Systems (NeurIPS).
 4. Pedregosa, F. et al. (2011). *Scikit-learn: Machine Learning in Python*. Journal of Machine Learning Research.
 5. FastAPI Official Documentation. https://fastapi.tiangolo.com/
+
